@@ -1,0 +1,339 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--fuente-texto);
+  background: var(--blanco);
+  color: var(--texto-claro-p);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+/* =========================================================
+   REGLA MAESTRA DE BLOQUES (secciones divididas + fondo opcional)
+   ========================================================= */
+.bloque {
+  position: relative;
+  width: 100%;
+  min-height: 82vh;
+  padding: var(--padding-y) var(--padding-x);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.bloque--pantalla {
+  min-height: 100vh;
+  padding-top: calc(var(--alto-header) + clamp(52px, 8vh, 96px));
+}
+
+.bloque--encabezado {
+  min-height: 52vh;
+  padding-top: calc(var(--alto-header) + clamp(56px, 8vh, 92px));
+  padding-bottom: clamp(56px, 7vh, 84px);
+}
+
+.bloque--compacto {
+  min-height: auto;
+  padding-block: clamp(64px, 8vh, 96px);
+}
+
+.bloque[data-tema="claro"] {
+  background-color: var(--blanco);
+  color: var(--texto-claro-p);
+  --texto-p: var(--texto-claro-p);
+  --texto-s: var(--texto-claro-s);
+  --borde: var(--borde-claro);
+  --superficie: var(--superficie-clara);
+  --gradiente-titulo: var(--gradiente-claro);
+  --velo: var(--velo-claro);
+}
+
+.bloque[data-tema="oscuro"] {
+  background-color: var(--negro);
+  color: var(--texto-oscuro-p);
+  --texto-p: var(--texto-oscuro-p);
+  --texto-s: var(--texto-oscuro-s);
+  --borde: var(--borde-oscuro);
+  --superficie: var(--superficie-oscura);
+  --gradiente-titulo: var(--gradiente-oscuro);
+  --velo: var(--velo-oscuro);
+}
+
+/* Capa de foto opcional (--fondo-img) */
+.bloque::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-image: var(--fondo-img, none);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Velo de contraste sobre foto (si no hay foto, respeta blanco/negro puro) */
+.bloque::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--velo);
+}
+
+.bloque-contenido {
+  width: 100%;
+  max-width: var(--ancho-max);
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+/* =========================================================
+   TIPOGRAFÍA Y ENCABEZADOS
+   ========================================================= */
+.etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--fuente-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--texto-s);
+  margin-bottom: 22px;
+}
+
+.etiqueta-num {
+  color: var(--texto-p);
+  font-weight: 600;
+}
+
+.etiqueta-linea {
+  width: 34px;
+  height: 1px;
+  background: var(--optima-rojo);
+  display: inline-block;
+}
+
+.ruta-migas {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--fuente-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--texto-s);
+  margin-bottom: 24px;
+}
+
+.ruta-migas a:hover {
+  color: var(--texto-p);
+}
+
+h1, h2, h3 {
+  font-family: var(--fuente-titulos);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  color: var(--texto-p);
+}
+
+h1 {
+  font-size: clamp(2.4rem, 5.2vw, 4.3rem);
+  max-width: 18ch;
+}
+
+h2 {
+  font-size: clamp(1.95rem, 3.8vw, 3.15rem);
+  max-width: 22ch;
+}
+
+h3 {
+  font-size: clamp(1.12rem, 1.5vw, 1.32rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.acento {
+  background: var(--gradiente-titulo);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.subtitulo {
+  font-size: clamp(1rem, 1.25vw, 1.12rem);
+  color: var(--texto-s);
+  max-width: 660px;
+  margin-top: 22px;
+}
+
+.cabecera-bloque {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: clamp(40px, 5vw, 60px);
+}
+
+/* =========================================================
+   BOTONES Y ENLACES
+   ========================================================= */
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 34px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 15px 26px;
+  font-family: var(--fuente-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background var(--transicion), color var(--transicion), border-color var(--transicion), transform var(--transicion);
+}
+
+.btn-primario {
+  background: var(--texto-p);
+  color: var(--blanco);
+  border-color: var(--texto-p);
+}
+
+.bloque[data-tema="oscuro"] .btn-primario {
+  background: var(--blanco);
+  color: var(--negro);
+  border-color: var(--blanco);
+}
+
+.btn-primario:hover {
+  background: var(--optima-azul);
+  border-color: var(--optima-azul);
+  color: var(--blanco);
+}
+
+.btn-secundario {
+  background: transparent;
+  color: var(--texto-p);
+  border-color: var(--borde);
+}
+
+.btn-secundario:hover {
+  border-color: var(--texto-p);
+}
+
+.enlace-flecha {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--fuente-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--texto-p);
+  transition: color var(--transicion);
+}
+
+.enlace-flecha:hover {
+  color: var(--optima-azul);
+}
+
+.flecha {
+  display: inline-block;
+  transition: transform var(--transicion);
+}
+
+.btn:hover .flecha,
+.enlace-flecha:hover .flecha,
+.svc-card:hover .flecha,
+.tarjeta-obra:hover .flecha,
+.tarjeta-blog:hover .flecha {
+  transform: translateX(5px);
+}
+
+/* =========================================================
+   RETÍCULAS REUTILIZABLES
+   ========================================================= */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 56px);
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 2.4vw, 28px);
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 24px);
+}
+
+.pie-bloque {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: clamp(36px, 4.5vw, 56px);
+  padding-top: 26px;
+  border-top: 1px solid var(--borde);
+}
+
+.pie-bloque-nota {
+  font-family: var(--fuente-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--texto-s);
+}
+
+@media (max-width: 1024px) {
+  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 720px) {
+  .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+  .bloque { min-height: auto; }
+}

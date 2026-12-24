@@ -1,0 +1,109 @@
+<!-- Para activar foto de fondo, agrega al <section>: style="--fondo-img: url('/imagenes/inicio/03-bim/fondo.webp');" -->
+<section id="bim" class="bloque" data-tema="oscuro">
+  <div class="bloque-contenido">
+    <div class="bim-grid">
+      <div>
+        <div class="etiqueta">
+          <span class="etiqueta-num">03</span>
+          <span class="etiqueta-linea"></span>
+          <span>BIM / Metodología Digital</span>
+        </div>
+
+        <h2>BIM como lenguaje de <span class="acento">precisión estructural.</span></h2>
+
+        <p class="subtitulo">
+          Convertimos el cálculo estructural en información coordinada, trazable y construible desde las
+          primeras etapas para reducir interferencias y elevar el control en obra.
+        </p>
+
+        <ul class="bim-lista">
+          <li class="bim-item">
+            <button type="button" class="bim-btn activo" data-modelo="MODELADO 3D ESTRUCTURAL · LOD 300/400">
+              <span class="bim-btn-num">01</span>
+              <span class="bim-btn-titulo">Modelado 3D estructural en Revit</span>
+            </button>
+          </li>
+          <li class="bim-item">
+            <button type="button" class="bim-btn" data-modelo="MODELO FEDERADO Y COORDINACIÓN MEP">
+              <span class="bim-btn-num">02</span>
+              <span class="bim-btn-titulo">Modelo federado y coordinación interdisciplinaria</span>
+            </button>
+          </li>
+          <li class="bim-item">
+            <button type="button" class="bim-btn" data-modelo="DETECCIÓN DE INTERFERENCIAS · NAVISWORKS">
+              <span class="bim-btn-num">03</span>
+              <span class="bim-btn-titulo">Detección y resolución de interferencias</span>
+            </button>
+          </li>
+          <li class="bim-item">
+            <button type="button" class="bim-btn" data-modelo="CUANTIFICACIÓN Y PLANOS CONSTRUCTIVOS">
+              <span class="bim-btn-num">04</span>
+              <span class="bim-btn-titulo">Documentación precisa y cuantificación</span>
+            </button>
+          </li>
+          <li class="bim-item">
+            <button type="button" class="bim-btn" data-modelo="FLUJOS OPENBIM · ISO 19650 · LOD 300/400/500">
+              <span class="bim-btn-num">05</span>
+              <span class="bim-btn-titulo">Entregables IFC, As-Built y flujos openBIM</span>
+            </button>
+          </li>
+        </ul>
+
+        <div class="acciones">
+          <a href="/bim/" class="btn btn-primario">
+            Explorar metodología BIM <span class="flecha">→</span>
+          </a>
+          <a href="/contacto/" class="btn btn-secundario">
+            Solicitar propuesta BIM <span class="flecha">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="bim-visor">
+        <div class="bim-visor-marco">
+          <!-- Cuando subas tus renders en imagenes/inicio/03-bim/modelos/, reemplaza este SVG por <img> -->
+          <svg viewBox="0 0 360 260" width="84%" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="bim-wire" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#6aa2ff" />
+                <stop offset="55%" stop-color="#0057ff" />
+                <stop offset="100%" stop-color="#ff2e3b" />
+              </linearGradient>
+            </defs>
+            <g stroke="url(#bim-wire)" stroke-width="1.3">
+              <polygon points="180,26 284,74 180,122 76,74" fill="#0057ff" fill-opacity="0.08"/>
+              <polygon points="180,74 284,122 180,170 76,122" fill="#0057ff" fill-opacity="0.06"/>
+              <polygon points="180,122 284,170 180,218 76,170" fill="#e10613" fill-opacity="0.08"/>
+              <line x1="180" y1="26" x2="180" y2="218"/>
+              <line x1="284" y1="74" x2="284" y2="170"/>
+              <line x1="76" y1="74" x2="76" y2="170"/>
+              <line x1="128" y1="50" x2="128" y2="194" stroke-opacity="0.45"/>
+              <line x1="232" y1="50" x2="232" y2="194" stroke-opacity="0.45"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="bim-visor-pie">
+          <span id="bim-visor-titulo">MODELADO 3D ESTRUCTURAL · LOD 300/400</span>
+          <div class="bim-controles">
+            <span id="bim-visor-contador" style="align-self:center; margin-right:6px;">01 / 05</span>
+            <button type="button" class="bim-ctrl" id="bim-prev" aria-label="Anterior">‹</button>
+            <button type="button" class="bim-ctrl" id="bim-next" aria-label="Siguiente">›</button>
+          </div>
+        </div>
+
+        <div class="bim-software">
+          <p class="bim-software-etiqueta">Ecosistema de software integrado</p>
+          <div class="bim-logos">
+            <div class="bim-logo-chip">REVIT</div>
+            <div class="bim-logo-chip">NAVISWORKS</div>
+            <div class="bim-logo-chip">AUTODESK</div>
+            <div class="bim-logo-chip">CYPE</div>
+            <div class="bim-logo-chip">openBIM</div>
+            <div class="bim-logo-chip">BENTLEY</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

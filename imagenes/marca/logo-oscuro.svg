@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 66" fill="none">
+  <path d="M14 14L27 9V14H14Z" fill="#ff2e3b"/>
+  <text x="8" y="42" font-family="Manrope, Arial, sans-serif" font-weight="800" font-size="34" letter-spacing="2" fill="#ff2e3b">O</text>
+  <text x="38" y="42" font-family="Manrope, Arial, sans-serif" font-weight="800" font-size="34" letter-spacing="2" fill="#ffffff">PTIMA</text>
+  <text x="10" y="56" font-family="IBM Plex Mono, Arial, sans-serif" font-weight="600" font-size="9.5" letter-spacing="2.2" fill="#ffffff" fill-opacity="0.82">INGENIERÍA ESTRUCTURAL</text>
+  <path d="M212 12C246 10 256 26 236 45C216 64 166 64 142 54" stroke="#ff2e3b" stroke-width="3.2" stroke-linecap="round"/>
+</svg>

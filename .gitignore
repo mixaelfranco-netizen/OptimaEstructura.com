@@ -1,0 +1,5 @@
+# Carpeta generada al compilar (se crea sola con npm run build)
+dist/
+node_modules/
+.DS_Store
+Thumbs.db

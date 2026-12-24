@@ -1,0 +1,75 @@
+<!-- Para activar foto de fondo: style="--fondo-img: url('/imagenes/bolsa-de-trabajo/fondo.webp');" -->
+<section class="bloque bloque--pantalla" data-tema="claro">
+  <div class="bloque-contenido" style="max-width: 780px;">
+    <div class="etiqueta">
+      <span class="etiqueta-linea"></span>
+      <span>Trabaja con nosotros</span>
+    </div>
+
+    <h1>Únete al equipo de <span class="acento">Óptima.</span></h1>
+    <p class="subtitulo">
+      Buscamos ingenieros estructurales, modeladores BIM y dibujantes técnicos comprometidos con la precisión y el crecimiento profesional en Los Cabos y Puebla.
+    </p>
+
+    <form class="form-caja" style="margin-top: 40px;" data-web3forms>
+      <!-- Reemplaza el valor con tu llave gratuita de web3forms.com -->
+      <input type="hidden" name="access_key" value="TU_LLAVE_WEB3FORMS_AQUI">
+      <input type="hidden" name="subject" value="Nueva postulación — Bolsa de trabajo Óptima">
+
+      <div class="form-fila">
+        <div class="campo">
+          <label for="talento-nombre">Nombre completo *</label>
+          <input id="talento-nombre" name="nombre" type="text" required>
+        </div>
+        <div class="campo">
+          <label for="talento-correo">Correo electrónico *</label>
+          <input id="talento-correo" name="email" type="email" required>
+        </div>
+      </div>
+
+      <div class="form-fila">
+        <div class="campo">
+          <label for="talento-telefono">Teléfono / WhatsApp *</label>
+          <input id="talento-telefono" name="telefono" type="tel" required>
+        </div>
+        <div class="campo">
+          <label for="talento-exp">Años de experiencia</label>
+          <select id="talento-exp" name="experiencia">
+            <option value="Recién egresado / Prácticas">Recién egresado / Prácticas</option>
+            <option value="1 a 3 años">1 a 3 años</option>
+            <option value="3 a 5 años">3 a 5 años</option>
+            <option value="Más de 5 años">Más de 5 años</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="campo">
+        <label>Área de interés</label>
+        <div class="chips-area">
+          <label class="chip-opcion"><input type="checkbox" name="area" value="Cálculo Estructural"><span>Cálculo Estructural</span></label>
+          <label class="chip-opcion"><input type="checkbox" name="area" value="Modelado BIM / Revit"><span>Modelado BIM / Revit</span></label>
+          <label class="chip-opcion"><input type="checkbox" name="area" value="Detallado CAD / Acero"><span>Detallado CAD / Acero</span></label>
+          <label class="chip-opcion"><input type="checkbox" name="area" value="Supervisión de Obra"><span>Supervisión de Obra</span></label>
+        </div>
+      </div>
+
+      <div class="campo">
+        <label for="talento-cv">Enlace a tu CV o portafolio (Drive / LinkedIn)</label>
+        <input id="talento-cv" name="enlace_cv" type="url" placeholder="https://...">
+      </div>
+
+      <div class="campo">
+        <label for="talento-mensaje">Cuéntanos sobre tu experiencia y software que manejas</label>
+        <textarea id="talento-mensaje" name="mensaje" placeholder="Ej. STAAD.Pro, ETABS, CYPE, Revit, AutoCAD, sede de interés..."></textarea>
+      </div>
+
+      <div>
+        <button type="submit" class="btn btn-primario">
+          Enviar aplicación <span class="flecha">→</span>
+        </button>
+      </div>
+      <p class="form-estado" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+<script src="/js/formularios.js" defer></script>

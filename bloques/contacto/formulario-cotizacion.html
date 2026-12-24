@@ -1,0 +1,116 @@
+<!-- Para activar foto de fondo: style="--fondo-img: url('/imagenes/contacto/fondo.webp');" -->
+<section class="bloque bloque--pantalla" data-tema="claro">
+  <div class="bloque-contenido">
+    <div class="grid-2">
+      <div>
+        <div class="etiqueta">
+          <span class="etiqueta-linea"></span>
+          <span>Contacto y cotizaciones</span>
+        </div>
+
+        <h1>Solicita tu <span class="acento">propuesta técnica.</span></h1>
+        <p class="subtitulo">
+          Compártenos los datos generales de tu proyecto para definir alcance, tiempos de entrega y honorarios.
+        </p>
+
+        <ol class="pasos-cotizacion">
+          <li>
+            <strong>01 · Recibimos tu información</strong>
+            <p>Revisamos ubicación, superficie aproximada, tipología y si requieres integración BIM.</p>
+          </li>
+          <li>
+            <strong>02 · Revisión técnica inicial</strong>
+            <p>Si ya cuentas con planos arquitectónicos o estudio de suelos, los evaluamos para precisar el alcance.</p>
+          </li>
+          <li>
+            <strong>03 · Propuesta clara y calendarizada</strong>
+            <p>Te enviamos alcances, entregables exactos y programa de trabajo por etapas.</p>
+          </li>
+        </ol>
+
+        <div class="acciones">
+          <a href="https://wa.me/520000000000" target="_blank" rel="noopener" class="btn btn-secundario">
+            Escribir por WhatsApp <span class="flecha">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <form class="form-caja" data-web3forms>
+          <!-- Reemplaza el valor con tu llave gratuita de web3forms.com -->
+          <input type="hidden" name="access_key" value="TU_LLAVE_WEB3FORMS_AQUI">
+          <input type="hidden" name="subject" value="Nueva solicitud de cotización — Óptima">
+
+          <div class="form-fila">
+            <div class="campo">
+              <label for="cot-nombre">Nombre *</label>
+              <input id="cot-nombre" name="nombre" type="text" required>
+            </div>
+            <div class="campo">
+              <label for="cot-empresa">Despacho / Empresa</label>
+              <input id="cot-empresa" name="empresa" type="text">
+            </div>
+          </div>
+
+          <div class="form-fila">
+            <div class="campo">
+              <label for="cot-correo">Correo electrónico *</label>
+              <input id="cot-correo" name="email" type="email" required>
+            </div>
+            <div class="campo">
+              <label for="cot-tel">Teléfono / WhatsApp *</label>
+              <input id="cot-tel" name="telefono" type="tel" required>
+            </div>
+          </div>
+
+          <div class="form-fila">
+            <div class="campo">
+              <label for="cot-ciudad">Ciudad / Estado del proyecto *</label>
+              <input id="cot-ciudad" name="ciudad" type="text" placeholder="Ej. Los Cabos, B.C.S." required>
+            </div>
+            <div class="campo">
+              <label for="cot-tipo">Tipo de proyecto</label>
+              <select id="cot-tipo" name="tipo_proyecto">
+                <option value="Residencia / Vivienda">Residencia / Vivienda</option>
+                <option value="Edificio / Desarrollo">Edificio / Desarrollo</option>
+                <option value="Nave industrial / Acero">Nave industrial / Acero</option>
+                <option value="Servicio BIM / Coordinación">Servicio BIM / Coordinación</option>
+                <option value="Ampliación / Dictamen">Ampliación / Dictamen</option>
+                <option value="Supervisión de obra">Supervisión de obra</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-fila">
+            <div class="campo">
+              <label for="cot-m2">Superficie aproximada (m²)</label>
+              <input id="cot-m2" name="superficie_m2" type="text" placeholder="Ej. 450 m²">
+            </div>
+            <div class="campo">
+              <label for="cot-bim">¿Requiere metodología BIM?</label>
+              <select id="cot-bim" name="requiere_bim">
+                <option value="Sí, diseño + BIM">Sí, diseño + BIM</option>
+                <option value="Solo ingeniería estructural">Solo ingeniería estructural</option>
+                <option value="Solo modelado / coordinación BIM">Solo modelado / coordinación BIM</option>
+                <option value="Aún por definir">Aún por definir</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="campo">
+            <label for="cot-detalles">Detalles del proyecto o enlace a planos</label>
+            <textarea id="cot-detalles" name="mensaje" placeholder="Cuéntanos sobre niveles, fecha estimada de inicio o comparte un enlace de Drive..."></textarea>
+          </div>
+
+          <div>
+            <button type="submit" class="btn btn-primario">
+              Solicitar propuesta <span class="flecha">→</span>
+            </button>
+          </div>
+          <p class="form-estado" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+<script src="/js/formularios.js" defer></script>

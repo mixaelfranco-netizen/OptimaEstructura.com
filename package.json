@@ -1,0 +1,8 @@
+{
+  "name": "optima-ingenieria-estructural",
+  "version": "1.0.0",
+  "description": "Sitio web modular de Óptima Ingeniería Estructural",
+  "scripts": {
+    "build": "node armar.js"
+  }
+}

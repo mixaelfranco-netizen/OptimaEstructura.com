@@ -1,0 +1,55 @@
+/* =========================================================
+   TOKENS GLOBALES — ÓPTIMA INGENIERÍA ESTRUCTURAL
+   Edita aquí para cambiar colores, fuentes o ritmo en toda la web.
+   ========================================================= */
+:root {
+  /* Tipografía */
+  --fuente-titulos: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  --fuente-texto: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --fuente-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* Paleta Óptima */
+  --optima-marino: #0a1b3d;
+  --optima-azul: #0057ff;
+  --optima-rojo: #e10613;
+
+  /* Degradados dinámicos Gemini × Óptima */
+  --gradiente-claro: linear-gradient(110deg, #0a1b3d 0%, #0057ff 55%, #e10613 100%);
+  --gradiente-oscuro: linear-gradient(110deg, #6aa2ff 0%, #2575ff 50%, #ff2e3b 100%);
+
+  /* Superficies y textos */
+  --blanco: #ffffff;
+  --negro: #000000;
+  --superficie-clara: #f7f8fb;
+  --superficie-oscura: #0a0c10;
+
+  --texto-claro-p: #0a0c10;
+  --texto-claro-s: #525866;
+  --borde-claro: rgba(10, 27, 61, 0.14);
+
+  --texto-oscuro-p: #ffffff;
+  --texto-oscuro-s: rgba(255, 255, 255, 0.74);
+  --borde-oscuro: rgba(255, 255, 255, 0.16);
+
+  /* Velos automáticos sobre fotos de fondo (si no hay foto, queda blanco/negro puro) */
+  --velo-claro: linear-gradient(
+    95deg,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(255, 255, 255, 0.86) 52%,
+    rgba(255, 255, 255, 0.52) 100%
+  );
+  --velo-oscuro: linear-gradient(
+    95deg,
+    rgba(0, 0, 0, 0.90) 0%,
+    rgba(0, 0, 0, 0.76) 55%,
+    rgba(0, 0, 0, 0.50) 100%
+  );
+
+  /* Layout y ritmo */
+  --ancho-max: 1240px;
+  --alto-header: 78px;
+  --padding-x: clamp(20px, 5vw, 64px);
+  --padding-y: clamp(92px, 11vh, 136px);
+  --radio: 14px;
+  --transicion: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
