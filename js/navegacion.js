@@ -2,36 +2,63 @@
   const header = document.getElementById('site-header');
   const nav = document.getElementById('header-nav');
   const btnMovil = document.getElementById('btn-menu-movil');
+  const menuMovil = document.getElementById('menu-movil');
+  const btnCerrar = document.getElementById('btn-cerrar-menu');
   const navLateral = document.getElementById('nav-lateral');
   const bloques = Array.from(document.querySelectorAll('main > .bloque[data-tema]'));
 
-  // 1. Menú móvil
-  if (btnMovil && nav) {
+  // 1. Menú móvil a pantalla completa
+  const setMenuAbierto = (abierto) => {
+    if (!menuMovil || !btnMovil) return;
+    menuMovil.classList.toggle('abierto', abierto);
+    menuMovil.setAttribute('aria-hidden', String(!abierto));
+    btnMovil.setAttribute('aria-expanded', String(abierto));
+    document.body.classList.toggle('menu-abierto', abierto);
+  };
+
+  if (btnMovil && menuMovil) {
     btnMovil.addEventListener('click', () => {
-      const abierto = nav.classList.toggle('abierto');
-      btnMovil.setAttribute('aria-expanded', String(abierto));
-      btnMovil.textContent = abierto ? 'Cerrar' : 'Menú';
+      const estaAbierto = menuMovil.classList.contains('abierto');
+      setMenuAbierto(!estaAbierto);
     });
 
-    nav.querySelectorAll('a').forEach((enlace) => {
-      enlace.addEventListener('click', () => {
-        nav.classList.remove('abierto');
-        btnMovil.setAttribute('aria-expanded', 'false');
-        btnMovil.textContent = 'Menú';
-      });
-    });
-  }
+    btnCerrar?.addEventListener('click', () => setMenuAbierto(false));
 
-  // 2. Marcar ruta actual en el menú superior
-  const rutaActual = window.location.pathname;
-  if (nav) {
-    nav.querySelectorAll('a').forEach((a) => {
-      const href = a.getAttribute('href');
-      if (href && href !== '/' && rutaActual.startsWith(href)) {
-        a.setAttribute('aria-current', 'page');
+    menuMovil.querySelectorAll('a').forEach((enlace) => {
+      enlace.addEventListener('click', () => setMenuAbierto(false));
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menuMovil.classList.contains('abierto')) {
+        setMenuAbierto(false);
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 960 && menuMovil.classList.contains('abierto')) {
+        setMenuAbierto(false);
       }
     });
   }
+
+  // 2. Marcar ruta actual en el menú de escritorio y en el menú móvil
+  const rutaActual = window.location.pathname;
+  const marcarActivos = (contenedor) => {
+    if (!contenedor) return;
+    contenedor.querySelectorAll('a').forEach((a) => {
+      const href = a.getAttribute('href');
+      if (!href) return;
+      const coincide = href === '/'
+        ? rutaActual === '/' || rutaActual === '/index.html'
+        : rutaActual.startsWith(href);
+      if (coincide) {
+        a.setAttribute('aria-current', 'page');
+      }
+    });
+  };
+
+  marcarActivos(nav);
+  marcarActivos(menuMovil?.querySelector('.menu-movil-nav'));
 
   // 3. Adaptar tema claro/oscuro del header y los puntos laterales según el scroll
   const actualizarTema = () => {
