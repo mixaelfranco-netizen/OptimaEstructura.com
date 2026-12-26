@@ -1105,13 +1105,9 @@ body.menu-abierto {
   .footer-oficinas { grid-template-columns: 1fr; gap: 32px; }
   .footer-base { justify-content: center; text-align: center; }
 }
+
 #inicio .subtitulo {
   text-align: justify;
   text-justify: inter-word;
-}
-
-@media (max-width: 640px) {
-  #inicio .subtitulo {
-    text-align: left;
-  }
+  hyphens: auto;
 }
