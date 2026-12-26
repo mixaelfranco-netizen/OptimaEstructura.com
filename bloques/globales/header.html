@@ -20,9 +20,44 @@
         <span>/</span>
         <a href="/en/">EN</a>
       </div>
-      <button type="button" class="btn-menu-movil" id="btn-menu-movil" aria-expanded="false" aria-controls="header-nav">
-        Menú
+      <button type="button" class="btn-menu-movil" id="btn-menu-movil" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-movil">
+        <span class="linea-menu"></span>
+        <span class="linea-menu"></span>
+        <span class="linea-menu"></span>
       </button>
     </div>
   </div>
 </header>
+
+<div class="menu-movil" id="menu-movil" aria-hidden="true">
+  <div class="menu-movil-top">
+    <a href="/" class="menu-movil-logo" aria-label="Óptima Ingeniería Estructural — Inicio">
+      <img src="/imagenes/marca/logo-oscuro.svg" alt="Óptima Ingeniería Estructural">
+    </a>
+    <button type="button" class="btn-cerrar-menu" id="btn-cerrar-menu" aria-label="Cerrar menú">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+  </div>
+
+  <nav class="menu-movil-nav" aria-label="Navegación móvil">
+    <a href="/">Inicio</a>
+    <a href="/servicios/">Servicios</a>
+    <a href="/bim/">BIM</a>
+    <a href="/proyectos/">Proyectos</a>
+    <a href="/blog/">Blog</a>
+    <a href="/bolsa-de-trabajo/">Bolsa de trabajo</a>
+    <a href="/contacto/">Contacto</a>
+  </nav>
+
+  <div class="menu-movil-pie">
+    <div class="selector-idioma" aria-label="Idioma">
+      <a href="/" class="activo">ES</a>
+      <span>/</span>
+      <a href="/en/">EN</a>
+    </div>
+    <span class="menu-movil-sedes">Los Cabos · Puebla</span>
+  </div>
+</div>
