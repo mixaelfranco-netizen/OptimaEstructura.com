@@ -76,24 +76,30 @@
 
   // 3. Visor interactivo BIM (Inicio)
   const bimBtns = Array.from(document.querySelectorAll('.bim-btn'));
-  const bimTitulo = document.getElementById('bim-visor-titulo');
-  const bimContador = document.getElementById('bim-visor-contador');
-  const btnPrev = document.getElementById('bim-prev');
-  const btnNext = document.getElementById('bim-next');
+  const bimImg = document.getElementById('bim-visor-img');
 
   if (bimBtns.length) {
-    let indice = 0;
-    const seleccionar = (nuevo) => {
-      indice = (nuevo + bimBtns.length) % bimBtns.length;
+    // Precarga las 5 imágenes para que el cambio al hacer clic sea inmediato
+    bimBtns.forEach((btn) => {
+      if (btn.dataset.modelo) {
+        const preload = new Image();
+        preload.src = btn.dataset.modelo;
+      }
+    });
+
+    const seleccionar = (indice) => {
       bimBtns.forEach((btn, i) => btn.classList.toggle('activo', i === indice));
       const activo = bimBtns[indice];
-      if (bimTitulo) bimTitulo.textContent = activo.dataset.modelo || '';
-      if (bimContador) bimContador.textContent = `0${indice + 1} / 0${bimBtns.length}`;
+      const nuevaSrc = activo?.dataset.modelo;
+
+      if (bimImg && nuevaSrc && bimImg.getAttribute('src') !== nuevaSrc) {
+        bimImg.src = nuevaSrc;
+        const titulo = activo.querySelector('.bim-btn-titulo');
+        if (titulo) bimImg.alt = titulo.textContent.trim();
+      }
     };
 
     bimBtns.forEach((btn, i) => btn.addEventListener('click', () => seleccionar(i)));
-    btnPrev?.addEventListener('click', () => seleccionar(indice - 1));
-    btnNext?.addEventListener('click', () => seleccionar(indice + 1));
   }
 
   // 4. Filtros de categoría (Proyectos y Blog)
