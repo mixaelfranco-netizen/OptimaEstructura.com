@@ -1,0 +1,71 @@
+<div class="barra-lectura" id="barra-lectura" aria-hidden="true"></div>
+
+<section class="bloque bloque--encabezado" data-tema="claro">
+  <div class="bloque-contenido">
+    <div class="articulo-envoltura">
+      <div class="ruta-migas">
+        <a href="/">Inicio</a><span>/</span><a href="/blog/">Blog</a><span>/</span><span>Efecto del Insertion Point en vigas</span>
+      </div>
+
+      <h1>Efecto del <span class="acento">Insertion Point</span> en reacciones de vigas.</h1>
+      <p class="subtitulo">
+        Por qué desplazar el punto de inserción de una viga en SAP2000 o ETABS genera fuerzas axiales inesperadas bajo flexión, cuándo representa el comportamiento real y cómo liberarlo en el modelo.
+      </p>
+
+      <div class="articulo-meta">
+        <span>Categoría: Cálculo</span>
+        <span>Lectura: 4 min</span>
+        <span>Autor: Equipo Técnico Óptima</span>
+      </div>
+
+      <article class="articulo-cuerpo">
+        <h2>1. Modelado estándar frente al desplazamiento vertical (offset)</h2>
+        <p>
+          Por defecto, los programas de análisis estructural como SAP2000 o ETABS ubican las condiciones de frontera y la conectividad de cada barra (<em>frame</em>) directamente sobre el <strong>centroide de la sección transversal</strong>. Bajo esa configuración, una viga simplemente apoyada con dos articulaciones (<em>pin-pin</em>) sometida únicamente a cargas gravitacionales trabaja en flexión pura, sin desarrollar fuerzas axiales significativas.
+        </p>
+        <p>
+          El comportamiento cambia cuando se asigna un punto de inserción (<em>Insertion Point</em>) en el borde superior-centro (<em>Top-Center</em>) o inferior-centro (<em>Bottom-Center</em>) para alinear la viga con una losa o un apoyo. Para mantener la compatibilidad geométrica, el software genera restricciones internas equivalentes a un <strong>desplazamiento vertical (<em>offset</em>)</strong> entre la línea de apoyos y el eje neutro real de la pieza.
+        </p>
+
+        <figure class="articulo-figura">
+          <div class="articulo-figura-espacio">
+            <img src="/imagenes/blog/efecto-insertion-point-reacciones-vigas/figura-01.webp" alt="Comparativa analítica de viga simplemente apoyada con punto de inserción al centroide versus borde inferior bajo flexión" loading="lazy">
+          </div>
+          <figcaption>Fig. 01 — Viga simplemente apoyada con punto de inserción al centro y al borde inferior: visualización en interfaz, relación cinemática con el modelo analítico y respuesta bajo carga de flexión.</figcaption>
+        </figure>
+
+        <h2>2. Por qué aparecen fuerzas longitudinales bajo flexión</h2>
+        <p>
+          Cuando una viga se flexiona, sus fibras extremas se acortan en compresión y se alargan en tensión. Si ambos extremos quedan restringidos horizontalmente en un plano desplazado respecto al eje neutro —por ejemplo, en el patín inferior—, los apoyos impiden el libre alargamiento de esa fibra.
+        </p>
+        <p>
+          El resultado cinemático es la aparición de <strong>fuerzas longitudinales (axiales)</strong> que actúan con un brazo de palanca respecto al eje neutro de la sección. Este par interno altera la distribución de momentos flexionantes e introduce empujes horizontales en los apoyos que no existirían en un modelo centrado.
+        </p>
+
+        <figure class="articulo-figura">
+          <div class="articulo-figura-espacio">
+            <img src="/imagenes/blog/efecto-insertion-point-reacciones-vigas/figura-02.webp" alt="Modelo comparativo en SAP2000 mostrando reacciones horizontales y fuerzas axiales por punto de inserción en viga" loading="lazy">
+          </div>
+          <figcaption>Fig. 02 — Representación en SAP2000 de los casos mostrados en la Figura 1 y su impacto en las reacciones de apoyo.</figcaption>
+        </figure>
+
+        <div class="nota-tecnica">
+          <strong>Criterio Óptima:</strong> Si el <em>Insertion Point</em> se utilizó únicamente para alinear geometría y no deseas inducir empujes horizontales, cambia uno de los apoyos de articulado (<em>pin</em>) a rodillo (<em>roller</em>) para liberar la reacción horizontal y permitir la deformación longitudinal de las fibras extremas.
+        </div>
+
+        <h2>3. Cuándo conservar este efecto en el análisis</h2>
+        <p>
+          Este fenómeno no siempre es un error de modelado: reproduce con fidelidad el comportamiento físico en sistemas donde la restricción ocurre fuera del centroide, como en <strong>trabes de puentes apoyadas sobre dispositivos (<em>bearing links</em> o neoprenos)</strong> ubicados en el lecho inferior de la viga.
+        </p>
+        <p>
+          Antes de liberar o mantener las reacciones horizontales, conviene verificar cómo se materializará el apoyo en obra. Controlar la interacción entre excentricidades y condiciones de frontera evita diseñar columnas, ménsulas o conexiones con fuerzas ficticias —o, por el contrario, omitir empujes reales durante la construcción.
+        </p>
+      </article>
+
+      <div class="pie-bloque">
+        <a href="/blog/" class="enlace-flecha">← Volver al blog</a>
+        <a href="/contacto/" class="enlace-flecha">Consultar sobre este tema <span class="flecha">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
